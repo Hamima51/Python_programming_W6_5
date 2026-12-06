@@ -14,7 +14,7 @@ def readValues(filename: str) -> str:
     return values
 
 
-def analyseNumbers(values: str) -> str:
+def analyseValues(values: str) -> str:
     numbers: list = []
     for item in values.split(SEPARATOR):
         item = item.strip()
@@ -45,7 +45,7 @@ def main() -> None:
     print("Program starting.")
     filename: str = input("Insert filename: ")
     values: str = readValues(filename)
-    results: str = analyseNumbers(values)
+    results: str = analyseValues(values)
     displayResults(filename, results)
     print("Program ending.")
 
