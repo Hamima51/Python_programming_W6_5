@@ -2,7 +2,6 @@ SEPARATOR = ";"
 
 
 def readValues(filename: str) -> str:
-    """Read integer values from a text file and return them joined by SEPARATOR."""
     values = []
     with open(filename, "r", encoding="utf-8") as file:
         for line in file:
@@ -13,7 +12,6 @@ def readValues(filename: str) -> str:
 
 
 def analyseValues(values: str) -> str:
-    """Analyse separated integer values and return a CSV-formatted summary string."""
     numbers = [int(v) for v in values.split(SEPARATOR) if v]
     count = len(numbers)
     total = sum(numbers)
@@ -25,7 +23,6 @@ def analyseValues(values: str) -> str:
 
 
 def displayResults(filename: str, results: str) -> None:
-    """Display the formatted analysis results."""
     print("#### Number analysis - START ####")
     print(f'File "{filename}" results:')
     print(results)
@@ -33,7 +30,6 @@ def displayResults(filename: str, results: str) -> None:
 
 
 def main() -> None:
-    """Run the number analysis program."""
     print("Program starting.")
     filename = input("Insert filename: ").strip()
     values = readValues(filename)
