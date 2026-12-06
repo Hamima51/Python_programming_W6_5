@@ -17,10 +17,14 @@ def readValues(filename: str) -> str:
 def analyseNumbers(values: str) -> str:
     numbers: list = []
     for item in values.split(SEPARATOR):
+        item = item.strip()
         if item != "":
             numbers.append(int(item))
 
     count: int = len(numbers)
+    if count == 0:
+        return "0" + SEPARATOR + "0" + SEPARATOR + "0" + SEPARATOR + "0.00"
+
     total: int = sum(numbers)
     greatest: int = max(numbers)
     average: float = total / count
